@@ -2,7 +2,7 @@
 
 Contributors: vercellabs, flixos90
 Tested up to: 7.2
-Stable tag:   1.0.2
+Stable tag:   1.0.3
 License:      MIT
 License URI:  https://opensource.org/license/mit
 Tags:         ai, vercel, artificial-intelligence, llm, connector
