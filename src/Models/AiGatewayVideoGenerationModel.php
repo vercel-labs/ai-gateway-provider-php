@@ -338,7 +338,7 @@ class AiGatewayVideoGenerationModel extends AbstractApiBasedModel implements Vid
                 continue;
             }
 
-            $jsonData = ltrim(substr($line, 5));
+            $jsonData = ltrim(substr($line, 5), " \n\r\t\v\x00");
             if ($jsonData === '') {
                 continue;
             }

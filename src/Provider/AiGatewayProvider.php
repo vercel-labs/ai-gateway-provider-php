@@ -191,6 +191,6 @@ class AiGatewayProvider extends AbstractApiProvider
             return false;
         }
 
-        return in_array(strtolower(trim($value)), ['1', 'true', 'yes', 'on'], true);
+        return in_array(strtolower(trim($value, " \n\r\t\v\x00")), ['1', 'true', 'yes', 'on'], true);
     }
 }
