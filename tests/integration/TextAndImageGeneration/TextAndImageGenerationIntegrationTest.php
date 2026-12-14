@@ -35,7 +35,7 @@ class TextAndImageGenerationIntegrationTest extends TestCase
     public function provideModels(): array
     {
         return [
-            'Google' => ['gemini-3.1-flash-image-preview'],
+            'Google' => ['gemini-3.1-flash-image'],
         ];
     }
 

@@ -38,10 +38,10 @@ class TextGenerationIntegrationTest extends TestCase
     public function provideModels(): array
     {
         return [
-            'Anthropic' => ['claude-haiku-4.5'],
-            'Google'    => ['gemini-3.1-flash-lite-preview'],
-            'OpenAI'    => ['gpt-5.4-mini'],
-            'xAI'       => ['grok-4.1-fast-non-reasoning'],
+            'Anthropic' => ['claude-haiku-5.5'],
+            'Google'    => ['gemini-3.5-flash-lite'],
+            'OpenAI'    => ['gpt-6-luna'],
+            'xAI'       => ['grok-4.20-non-reasoning'],
         ];
     }
 
@@ -63,7 +63,7 @@ class TextGenerationIntegrationTest extends TestCase
         $candidates = $result->getCandidates();
         $this->assertCount(1, $candidates);
 
-        $text = $candidates[0]->getMessage()->getParts()[0]->getText();
+        $text = $result->toText();
         $this->assertNotNull($text);
         $this->assertNotEmpty($text);
         $this->assertStringContainsStringIgnoringCase('Paris', $text);
@@ -84,7 +84,7 @@ class TextGenerationIntegrationTest extends TestCase
         $candidates = $result->getCandidates();
         $this->assertCount(1, $candidates);
 
-        $text = $candidates[0]->getMessage()->getParts()[0]->getText();
+        $text = $result->toText();
         $this->assertNotNull($text);
         $this->assertNotEmpty($text);
         $this->assertStringContainsString('4', $text);
@@ -180,7 +180,7 @@ class TextGenerationIntegrationTest extends TestCase
         $candidates = $turn3Result->getCandidates();
         $this->assertCount(1, $candidates);
 
-        $text = $candidates[0]->getMessage()->getParts()[0]->getText();
+        $text = $turn3Result->toText();
         $this->assertNotNull($text);
         $this->assertStringContainsString('42', $text);
 
@@ -310,10 +310,10 @@ class TextGenerationIntegrationTest extends TestCase
     public function provideReasoningModels(): array
     {
         return [
-            'Anthropic' => ['claude-sonnet-4.6'],
-            'Google'    => ['gemini-3-pro-preview'],
-            'OpenAI'    => ['gpt-5.4-mini'],
-            'xAI'       => ['grok-4.20-reasoning'],
+            'Anthropic' => ['claude-sonnet-5.5'],
+            'Google'    => ['gemini-4-neon'],
+            'OpenAI'    => ['gpt-6-luna'],
+            'xAI'       => ['grok-4.7'],
         ];
     }
 
@@ -326,16 +326,21 @@ class TextGenerationIntegrationTest extends TestCase
 
         $providerOptions = [];
         switch ($modelId) {
-            case 'claude-sonnet-4.6':
-                $providerOptions = ['anthropic' => ['thinking' => ['type' => 'adaptive'], 'effort' => 'high']];
+            case 'claude-sonnet-5.5':
+                $providerOptions = [
+                    'anthropic' => [
+                        'thinking' => ['type' => 'adaptive', 'display' => 'summarized'],
+                        'effort' => 'max',
+                    ],
+                ];
                 break;
-            case 'gemini-3-pro-preview':
+            case 'gemini-4-neon':
                 $providerOptions = ['google' => ['thinkingConfig' => ['includeThoughts' => true]]];
                 break;
-            case 'gpt-5.4-mini':
+            case 'gpt-6-luna':
                 $providerOptions = ['openai' => ['reasoningEffort' => 'medium']];
                 break;
-            case 'grok-4.20-reasoning':
+            case 'grok-4.7':
                 // TODO: For some reason, despite the model reasoning, the response does not include reasoning parts.
                 $providerOptions = ['xai' => ['reasoning' => [
                     'effort' => 'low',
@@ -372,12 +377,8 @@ class TextGenerationIntegrationTest extends TestCase
 
         $tokenUsage = $turn1Result->getTokenUsage();
         $this->assertTokenUsage($modelId, $tokenUsage);
-        if ($modelId === 'claude-sonnet-4.6') {
-            $this->assertNull($tokenUsage->getThoughtTokens(), 'The Anthropic API does not report thought tokens.');
-        } else {
-            $this->assertNotNull($tokenUsage->getThoughtTokens(), 'Thought tokens should be reported.');
-            $this->assertGreaterThan(0, $tokenUsage->getThoughtTokens());
-        }
+        $this->assertNotNull($tokenUsage->getThoughtTokens(), 'Thought tokens should be reported.');
+        $this->assertGreaterThan(0, $tokenUsage->getThoughtTokens());
 
         $turn2Result = AiClient::prompt()
             ->usingModel($model)

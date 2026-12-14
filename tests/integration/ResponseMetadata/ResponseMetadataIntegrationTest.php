@@ -27,7 +27,7 @@ class ResponseMetadataIntegrationTest extends TestCase
     public function testTextGenerationResponseMetadata(): void
     {
         $result = AiClient::prompt('Say "hello".')
-            ->usingModel(AiGatewayProvider::model('claude-haiku-4.5'))
+            ->usingModel(AiGatewayProvider::model('claude-haiku-5.5'))
             ->generateTextResult();
 
         $this->assertNotEmpty($result->getId(), 'Text generation result should have a non-empty response ID.');
@@ -52,7 +52,7 @@ class ResponseMetadataIntegrationTest extends TestCase
     public function testImageGenerationResponseMetadata(): void
     {
         $result = AiClient::prompt('A red circle on a white background.')
-            ->usingModel(AiGatewayProvider::model('gpt-image-1'))
+            ->usingModel(AiGatewayProvider::model('gpt-image-2.6-sunburst'))
             ->generateImageResult();
 
         $this->assertNotEmpty($result->getId(), 'Image generation result should have a non-empty response ID.');

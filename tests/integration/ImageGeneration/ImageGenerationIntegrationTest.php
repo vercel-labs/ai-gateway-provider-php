@@ -31,17 +31,16 @@ class ImageGenerationIntegrationTest extends TestCase
     public function provideModels(): array
     {
         return [
-            'Google (Imagen)' => ['imagen-4.0-generate-001'],
-            'Google (Gemini)' => ['gemini-3.1-flash-image-preview'],
-            'OpenAI (GPT)' => ['gpt-image-1'],
-            'xAI (Grok)' => ['grok-imagine-image'],
+            'Google (Gemini)' => ['gemini-3.1-flash-image'],
+            'OpenAI (GPT)' => ['gpt-image-2.6-sunburst'],
+            'xAI (Grok)' => ['grok-imagine-image-2.0'],
         ];
     }
 
     protected function assertTokenUsage(string $modelId, TokenUsage $tokenUsage): void
     {
-        if (str_starts_with($modelId, 'imagen-') || str_starts_with($modelId, 'grok-')) {
-            $message = 'Google (Imagen) and xAI (Grok) do not return token usage data for image generation.';
+        if (str_starts_with($modelId, 'grok-')) {
+            $message = 'xAI (Grok) does not return token usage data for image generation.';
             $this->assertSame(0, $tokenUsage->getPromptTokens(), $message);
             $this->assertSame(0, $tokenUsage->getCompletionTokens(), $message);
         } else {
