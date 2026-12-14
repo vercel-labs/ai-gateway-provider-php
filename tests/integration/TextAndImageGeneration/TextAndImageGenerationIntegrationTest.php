@@ -119,7 +119,9 @@ class TextAndImageGenerationIntegrationTest extends TestCase
      */
     public function testMixedTextAndImageOutput(string $modelId): void
     {
-        $result = AiClient::prompt('Draw a simple blue square and describe what you drew.')
+        $result = AiClient::prompt(
+            'Write a 2-sentence story about a blue square, accompanied by an illustration of it.'
+        )
             ->usingModel(AiGatewayProvider::model($modelId))
             ->asOutputModalities(ModalityEnum::text(), ModalityEnum::image())
             ->generateTextResult();
